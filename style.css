@@ -1,0 +1,238 @@
+/* ====== Animated, modern CSS for your To-Do app ====== */
+:root{
+  --bg-1: #0f1226;
+  --bg-2: #141a3a;
+  --glass: rgba(255,255,255,0.08);
+  --muted: #a6b0cf;
+  --text: #e8ecff;
+  --accent: #7c5cff;
+  --accent-2: #00d4ff;
+  --danger: #ff4d6d;
+  --ok: #21d19f;
+  --radius: 16px;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+*{ box-sizing:border-box; }
+
+html,body{
+  height:100%;
+}
+
+body{
+  margin:0;
+  padding:32px 20px 60px;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color:var(--text);
+  background:
+    radial-gradient(1200px 800px at 10% 10%, rgba(124,92,255,.25), transparent 60%),
+    radial-gradient(1000px 700px at 90% 30%, rgba(0,212,255,.18), transparent 60%),
+    linear-gradient(180deg, var(--bg-1), var(--bg-2));
+  background-size: 200% 200%;
+  animation: bgShift 14s ease-in-out infinite alternate;
+}
+
+/* subtle animated background movement */
+@keyframes bgShift{
+  0%{ background-position: 0% 0%, 100% 50%, 50% 50%; }
+  100%{ background-position: 100% 100%, 0% 50%, 50% 50%; }
+}
+
+/* Page title */
+h1{
+  margin: 0 auto 18px;
+  max-width: 720px;
+  text-align:center;
+  font-size: clamp(28px, 4vw, 40px);
+  letter-spacing:.5px;
+  line-height:1.1;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 18px rgba(124,92,255,.28));
+  animation: floaty 6s ease-in-out infinite;
+}
+
+@keyframes floaty{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-6px); }
+}
+
+/* Input + Button row */
+input[type="text"]{
+  display:block;
+  width:100%;
+  max-width:720px;
+  margin: 10px auto;
+  padding: 14px 16px;
+  font-size:16px;
+  color:var(--text);
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: var(--radius);
+  backdrop-filter: blur(6px);
+  outline: none;
+  transition: box-shadow .25s ease, transform .2s ease, border-color .25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.25);
+}
+
+input[type="text"]::placeholder{
+  color: rgba(230,235,255,.55);
+}
+
+input[type="text"]:focus{
+  border-color: rgba(124,92,255,.55);
+  box-shadow: 0 10px 28px rgba(124,92,255,.25);
+  transform: translateY(-1px);
+}
+
+/* Primary button */
+button{
+  display:block;
+  margin: 10px auto 26px;
+  padding: 12px 20px;
+  min-width: 150px;
+  font-weight:600;
+  font-size: 15px;
+  letter-spacing:.3px;
+  color: #0e0e17;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  border: none;
+  border-radius: calc(var(--radius) - 4px);
+  cursor:pointer;
+  box-shadow: 0 10px 24px rgba(124,92,255,.45);
+  transition: transform .15s ease, box-shadow .2s ease, filter .2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+button:active{
+  transform: translateY(1px) scale(.99);
+  box-shadow: 0 6px 18px rgba(124,92,255,.35);
+}
+
+/* subtle “ink” ripple when clicking the main button */
+button::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background: radial-gradient(120px 120px at var(--x,50%) var(--y,50%), rgba(255,255,255,.35), transparent 60%);
+  opacity:0;
+  transition: opacity .3s ease;
+}
+button:active::after{ opacity:1; }
+
+/* Task list container */
+ul{
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 720px;
+  display: grid;
+  gap: 12px;
+}
+
+/* Task item */
+li{
+  display:flex;
+  align-items:center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 14px 14px 16px;
+  background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.04));
+  border: 1px solid rgba(255,255,255,.16);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transform-origin: center left;
+  transition: transform .18s ease, box-shadow .25s ease, background .25s ease, border-color .25s ease, opacity .3s ease;
+  animation: popIn .35s cubic-bezier(.2, .7, .35, 1.2);
+}
+
+/* New item entry animation */
+@keyframes popIn{
+  0%{ transform: translateY(12px) scale(.98); opacity:0; }
+  60%{ transform: translateY(-3px) scale(1.01); opacity:1; }
+  100%{ transform: translateY(0) scale(1); }
+}
+
+/* Hover lift */
+li:hover{
+  box-shadow: 0 16px 38px rgba(0,0,0,.35);
+  transform: translateY(-2px);
+  border-color: rgba(124,92,255,.35);
+}
+
+/* Task text (the flex item before the delete btn) */
+li > :first-child{
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap:anywhere;
+}
+
+/* Delete button inside each li */
+li .delete{
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  font-size: 13px;
+  font-weight:700;
+  letter-spacing:.3px;
+  color: #fff;
+  background: linear-gradient(180deg, rgba(255,77,109,.95), rgba(255,77,109,.85));
+  border: none;
+  border-radius: 999px;
+  box-shadow: 0 8px 18px rgba(255,77,109,.35);
+  transition: transform .15s ease, box-shadow .25s ease, filter .2s ease;
+}
+li .delete:hover{
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(255,77,109,.45);
+  filter: saturate(1.15);
+}
+/* tiny pulse when focusing the delete button with keyboard */
+li .delete:focus-visible{
+  outline: 2px solid rgba(255,77,109,.55);
+  outline-offset: 2px;
+  animation: pulse .85s ease;
+}
+@keyframes pulse{
+  0%{ box-shadow: 0 0 0 0 rgba(255,77,109,.45); }
+  100%{ box-shadow: 0 0 0 14px rgba(255,77,109,0); }
+}
+
+/* Optional: smooth remove animation (hooked by a class) */
+li.removing{
+  animation: shrinkOut .28s ease forwards;
+}
+@keyframes shrinkOut{
+  to{
+    transform: translateX(8px) scale(.96);
+    opacity: 0;
+    height: 0;
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    border-width: 0;
+  }
+}
+
+/* Scrollbar polish (WebKit) */
+*::-webkit-scrollbar{
+  height: 10px; width: 10px;
+}
+*::-webkit-scrollbar-thumb{
+  background: linear-gradient(180deg, rgba(255,255,255,.25), rgba(255,255,255,.12));
+  border-radius: 999px;
+  border: 2px solid rgba(0,0,0,.15);
+}
+*::-webkit-scrollbar-track{
+  background: transparent;
+}
+
+/* Reduced motion: respect accessibility preferences */
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation: none !important;
+    transition: none !important;
+  }
+}
